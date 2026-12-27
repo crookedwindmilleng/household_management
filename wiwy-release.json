@@ -1,5 +1,5 @@
 {
-  "version": "0.10.9",
+  "version": "0.10.10",
   "released": "2026-12-27",
-  "notes": "Fix Add Person dialog opening on touch devices; refresh the cached application shell."
+  "notes": "Fix Add Person submit-button lookup so the profile dialog opens correctly."
 }
