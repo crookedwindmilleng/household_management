@@ -850,7 +850,31 @@ function setup() {
   });
   document.querySelectorAll("[data-task-filter]").forEach(b=>b.onclick=()=>{taskFilter=b.dataset.taskFilter;document.querySelectorAll("[data-task-filter]").forEach(x=>x.classList.toggle("selected",x===b));renderTasks();});
   document.querySelectorAll("[data-summary-filter]").forEach(card=>{card.setAttribute("role","button");card.setAttribute("tabindex","0");card.setAttribute("aria-label","Show "+card.dataset.summaryFilter+" tasks");const activate=()=>{taskFilter=card.dataset.summaryFilter;setView("tasks");document.querySelectorAll("[data-task-filter]").forEach(x=>x.classList.toggle("selected",x.dataset.taskFilter===taskFilter));renderTasks();};card.addEventListener("click",activate);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});});
-  $("addPersonButton").onclick=()=>{$("personEditor").reset();$("personEditId").value="";$("personDialogTitle").textContent="Add a person";$("personEditor").querySelector('[type="submit"]').textContent="Add person";$("personFormError").hidden=true;$("personFormError").textContent="";$("personDialog").showModal();};
+  const openAddPersonDialog = (event) => {
+    event?.preventDefault();
+    event?.stopPropagation();
+    const dialog = $("personDialog");
+    const editor = $("personEditor");
+    if (!dialog || !editor) {
+      console.error("Add Person: profile dialog or form is missing from the page.");
+      toast("The Add Person form could not be opened. Please refresh WIWY.");
+      return;
+    }
+    try {
+      editor.reset();
+      $("personEditId").value = "";
+      $("personDialogTitle").textContent = "Add a person";
+      editor.querySelector('[type="submit"]').textContent = "Add person";
+      $("personFormError").hidden = true;
+      $("personFormError").textContent = "";
+      if (!dialog.open) dialog.showModal();
+      requestAnimationFrame(() => $("personName")?.focus());
+    } catch (error) {
+      console.error("Add Person dialog failed to open:", error);
+      toast("Could not open Add Person: " + (error.message || "Unknown error"));
+    }
+  };
+  $("addPersonButton").addEventListener("click", openAddPersonDialog);
   $("peopleGrid").addEventListener("change",async event=>{
     const select=event.target.closest("[data-member-role]");
     if(!select)return;
