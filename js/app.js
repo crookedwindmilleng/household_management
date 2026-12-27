@@ -864,7 +864,8 @@ function setup() {
       editor.reset();
       $("personEditId").value = "";
       $("personDialogTitle").textContent = "Add a person";
-      editor.querySelector('[type="submit"]').textContent = "Add person";
+      const submitButton = editor.querySelector('button[value="save"]');
+      if (submitButton) submitButton.textContent = "Add person";
       $("personFormError").hidden = true;
       $("personFormError").textContent = "";
       if (!dialog.open) dialog.showModal();
