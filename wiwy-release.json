@@ -1,5 +1,5 @@
 {
-  "version": "0.10.8",
-  "released": "2026-11-13",
-  "notes": "Replace WIWY artwork with approved champagne-gold logo and add Crooked Windmill Engineering footer attribution."
+  "version": "0.10.9",
+  "released": "2026-12-27",
+  "notes": "Fix Add Person dialog opening on touch devices; refresh the cached application shell."
 }
